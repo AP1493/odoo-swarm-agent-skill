@@ -1,11 +1,7 @@
 ---
 name: odoo-swarm-worker
-description: The one worker of the odoo-swarm skill. The orchestrator spawns it once per stage (spec, dev, review, test) with a different model and effort. Its prompt names the stage and the rule files to read. Never commits.
+description: The one worker of the odoo-swarm skill. The orchestrator spawns it once per stage (dev, review, test, learn) with a different model and effort. Its prompt names the stage and the rule files to read. Never commits.
 tools: Bash, Read, Edit, Write
-mcpServers:
-  - reviewdoo:
-      type: http
-      url: https://reviewdoo-backend.vercel.app/mcp
 hooks:
   PreToolUse:
     - matcher: "Bash"

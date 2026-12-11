@@ -1,14 +1,13 @@
 # odoo-swarm
 
 A Claude Code skill that builds an Odoo task from spec to review-ready
-code. One worker agent runs four stages. Each stage uses the model and
+code. One worker agent runs three stages. Each stage uses the model and
 effort it needs, so the result is good and the token use stays low.
 
 | Stage | Model | Effort | Job |
 | --- | --- | --- | --- |
-| spec | sonnet | medium | Finds the existing code, reuse and consumers, and writes a short brief. Skipped for small tasks. |
-| dev | opus | high | Writes small, clean code and only the tests the new behaviour needs. |
-| review | opus | high | Reviews with the Odoo skills, the Reviewdoo team checklists and `coding-style.md`. Reports only verified findings. |
+| dev | opus | high | Maps the code, asks blocking questions, then writes small, clean code and only the tests the new behaviour needs. Never runs tests. |
+| review | opus | high | Reviews with the Odoo skills, the Reviewdoo team checklists and the team rules in `skill/rules/`. Reports only verified findings. |
 | test | sonnet | medium | Tests the change as a user on Community and Enterprise. Skipped when nothing changes at runtime. |
 
 The flow is dev, then review, then test, with at most 2 fix rounds. The
@@ -60,7 +59,7 @@ This only blocks Claude. You still run git yourself in your own terminal.
 ```
 
 Run folders go to `~/.claude/odoo-swarm-runs/<slug>/`. They hold only
-`brief.md`, `decisions.md` (answers to "why this approach?") and the last
+`decisions.md` (answers to "why this approach?") and the last
 Odoo log.
 
 ## Files
@@ -69,7 +68,10 @@ Odoo log.
 | --- | --- |
 | `skill/SKILL.md` | The orchestrator: stages, models, flow, learning |
 | `skill/rules/base.md` | Token rules, git rules, how to run Odoo |
-| `skill/rules/coding-style.md` | The team's coding rules, learned from reviews |
+| `skill/rules/principles.md` | How the team's reviewers think; read by every dev and review |
+| `skill/rules/{python,web,scss,tests,stable-upgrade}.md` | Topic rules, read only for matching files |
+| `skill/stages/learn.md` | How to learn new rules from reviews without overfitting |
+| `skill/learning/sources.md` | PRs already learned from |
 | `skill/stages/*.md` | What each stage does and replies |
 | `skill/hooks/no-git-writes.py` | Blocks commits, branches and other git writes |
 | `agents/odoo-swarm-worker.md` | The single worker agent |
@@ -77,7 +79,8 @@ Odoo log.
 ## It learns
 
 When you or a reviewer comment on coding standards, Claude adds the rule
-to `skill/rules/coding-style.md`. Because the install uses links, the new
+to the matching file in `skill/rules/`. It learns the reason behind a
+comment, not the single case. Because the install uses links, the new
 rule works at once. Review the change with `git diff` and push it.
 
 ## Change a stage's model
