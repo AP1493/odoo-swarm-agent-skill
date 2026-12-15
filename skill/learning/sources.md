@@ -43,10 +43,16 @@ The learn stage skips these. Format: repo#number, date learned.
 - odoo/odoo#252708, 2026-12-11 (alap-odoo)
 - odoo/odoo#262951, 2026-12-11 (alap-odoo)
 
-Not fetched yet (rate limit): odoo/odoo#273337, odoo/odoo#269574.
+- odoo/odoo#273337, 2026-12-14
+- odoo/odoo#269574, 2026-12-14
 
 ## Holdout (never learn from these; used to test the rules)
 
 - odoo/odoo#246705
 - odoo/odoo#237718
 - odoo/odoo#260282
+
+Holdout result 2026-12-14 (blind fragments, review stage on opus/high):
+real issues caught 8 full + 6 partial of 41; decoys flagged 4 of 18, none
+clearly wrong (no overfit). Gaps fixed: edge values and stale state, test
+coverage of new branches. Compare future runs with this line.

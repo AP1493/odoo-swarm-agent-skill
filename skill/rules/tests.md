@@ -6,6 +6,10 @@ them; the user runs them.
 - **Test only the new or changed behaviour.** Do not test existing code,
   the framework, or every edge case. Add an edge-case test only when that
   edge case is the bug or a real risk.
+- **Few tests, but complete for what you added:** each new state, option
+  or branch gets at least one assertion, and after an action the test
+  checks the resulting state. Prefer adding an assertion to an existing
+  test over adding a new test.
 - **No test is fine when none is needed:** CSS-only changes, pure
   refactors covered by existing tests, and code that only plugs into an
   existing extension point. A one-line comment with the reason is enough
@@ -31,3 +35,7 @@ them; the user runs them.
 - Cover the risks your change can break: a missing, unpublished or
   deleted record, another website, a user without access.
 - A new test must fail without the fix.
+- **A selector clicks exactly one element.** Pick builder buttons by
+  `title` (`button[title='Left']`), not by a `data-action-param*=` part
+  that another button can also contain. When a new button overlaps an old
+  selector, fix the old selector too.

@@ -39,18 +39,20 @@ edit only files in `rules/` and `learning/sources.md`.
 
 ## Check that the rules generalize (when asked)
 
-The first version of a merged PR is usually gone: Odoo PRs are
-force-pushed, and GitHub then no longer serves the old commits. So use
-**open** PRs that were not used for learning:
+Old PR versions are gone after a force-push, so test with blind fragments:
 
-1. Get the PR head (`/pulls/<n>`) and keep only the reviewer comments whose
-   `original_commit_id` is that head. They are the answer key.
-2. Get the head diff from
-   `https://patch-diff.githubusercontent.com/raw/odoo/odoo/pull/<n>.diff`
-   (no API limit).
-3. Run the review stage on that diff without showing it the comments.
-4. Compare: a missed comment means a weak rule, and an extra wrong comment
-   means an overfit rule. Report both; fix the rules.
+1. Pick 2 or 3 PRs never used for learning; list them under "Holdout" in
+   `learning/sources.md`.
+2. From each reviewer comment, take its `diff_hunk` (the real code the
+   reviewer saw) and keep its text as the answer key, in a folder the
+   reviewer never reads. Add decoy hunks from the final diff
+   (`https://patch-diff.githubusercontent.com/raw/odoo/odoo/pull/<n>.diff`,
+   no API limit), about half as many. Shuffle them.
+3. Run the review stage (opus, high) on the fragments: one line per
+   fragment, a comment or "none".
+4. Score: real issues caught (weak rules where missed) and comments on
+   decoys (overfit if they are wrong). Fix the rules, record the score in
+   `learning/sources.md`, and delete the test files.
 
 ## Output
 

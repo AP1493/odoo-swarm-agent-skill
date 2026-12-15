@@ -33,6 +33,13 @@ Read for any `.scss` or `.css` file you touch.
   the problem.
 - No hardcoded colors. Use a variable, or inherit the text color. Use only
   variables from modules your module depends on.
+- **RTL:** for RTL languages, rtlcss mirrors the compiled CSS (`left`,
+  `margin-left`, `text-align`). Write the LTR values only and add no RTL
+  overrides. Use `/*rtl:ignore*/` only for a value that must not mirror.
+- **Mobile:** use the Bootstrap breakpoint mixins
+  (`media-breakpoint-down(md)`) and responsive classes (`d-none d-md-block`),
+  not media queries with hardcoded pixels. Check the result at a small
+  width.
 - A shorthand (`transition`, `background`, `margin`) resets all its
   longhands. Use it when you set every part; do not add longhands it
   already resets.

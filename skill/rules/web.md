@@ -37,6 +37,12 @@ Read for any `.js` file or any XML template (QWeb or Owl) you touch. For
 - **Await async work inside an operation,** so ordering and undo stay
   correct. Do not rely on render timing for a guard: a button disabled by
   a render can still be clicked for one frame, so the handler checks too.
+- **Translation, RTL and mobile in JS.** Text a user sees goes through
+  `_t` with a static literal and placeholders, never pieces glued
+  together. SCSS is mirrored for RTL automatically, but JS is not: inline
+  styles, positions, arrow keys and swipe directions set in JS must check
+  `localization.direction`. For small screens, use the `isSmall` of the ui
+  service as the nearby code does, not your own width or user-agent test.
 - Owl templates live in an XML file next to the JS file.
 - When you move a file to another asset bundle, check that every module
   importing it still loads that bundle.
@@ -55,4 +61,8 @@ Read for any `.js` file or any XML template (QWeb or Owl) you touch. For
   repeat the visible text.
 - Icon-only controls get `aria-label` or `title`. Images need an `alt`. Do
   not add redundant roles.
+- Text inside template elements is translated. In attributes, only a known
+  list is translated (`title`, `placeholder`, `alt`, `aria-label`,
+  `data-tooltip`, `label` and a few more; see `TRANSLATED_ATTRS` in
+  `odoo/tools/translate.py`). Do not put user text in any other attribute.
 - Keep the same attribute order in all the elements you write.

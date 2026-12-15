@@ -12,8 +12,10 @@ diff hunks only where you need them.
 
 Pick at most 8 scenarios that matter most. Start with the criteria, then
 the riskiest edge cases: access as a portal or internal non-admin user,
-multi-company, empty values, the same action twice, another language. Mark
-the ones that need EE.
+multi-company, empty values, the same action twice. When the change shows
+text or layout, add another language, an RTL language (Arabic) and a small
+screen; check what `curl` can show (a translated page, the `dir="rtl"`
+markup) and list the rest as manual checks. Mark the ones that need EE.
 
 ## Check the cheapest way first
 

@@ -30,9 +30,10 @@ add details for the files you touch. The Odoo skills in
   event, not one that runs for everything. Check a condition once, where
   the event starts, not in every handler. A change in shared code must not
   change the behaviour of its other callers.
-- **Existing content keeps working.** Pages, snippets and records that
-  users already saved must still render and behave after your change,
-  including the themes in `design-themes` that use the same structure.
+- **Existing content keeps working.** Pages, snippets, records and
+  customizations (such as a color the user picked) that users already
+  saved must still render and behave the same after your change, including
+  the themes in `design-themes` that use the same structure.
 - **Simple beats unmeasured speed.** Avoid real repeated work, such as
   updating every element when only a few changed. Do not add complexity
   for a speed gain nobody measured.
@@ -40,9 +41,18 @@ add details for the files you touch. The Odoo skills in
   did not happen in older versions. A change that only hides the symptom
   (a delay, a disabled transition, an extra wait) will be questioned.
 - **Think beyond the happy path.** Check other users (public, portal,
-  internal without rights), other websites and companies, other platforms
-  (macOS keys), right-to-left languages, and translations. Leave room for
-  the next similar case when it costs nothing, but do not build for it.
+  internal without rights), other websites and companies, and other
+  platforms (macOS keys). Check edge
+  values: 0, empty, `undefined`, a division by zero, one item or none.
+  Check stale state: data left behind when the user switches to another
+  type or mode. Leave room for the next similar case when it costs
+  nothing, but do not build for it.
+- **Check translation, right-to-left and mobile when the change shows text
+  or layout.** Every text a user sees must be translatable, and a longer
+  translation must not break the layout. In an RTL language (Arabic), the
+  layout mirrors and nothing points the wrong way. On a small screen,
+  nothing overflows, overlaps or hides a needed action. Skip these checks
+  for pure backend logic. `web.md` and `scss.md` have the details.
 - **Keep the change about its purpose.** A fix stays a fix. Do not change
   behaviour the spec did not ask for, even when it looks like an
   improvement; suggest it as a separate task. Add your code where it fits
