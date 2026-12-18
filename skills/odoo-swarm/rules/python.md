@@ -17,6 +17,13 @@ Read for any `.py` file, XML data file or manifest you touch.
   and `_`, or a search for `page_1` also matches `pageX1`.
 - In multi-website code, check records and access with the right website
   in context, not only the current one.
+- **Models never read `request`** (`request.env`, `request.website`) and
+  never import a controller: it does not exist in crons, the shell or
+  tests. Resolve request values in the controller or `ir.http` and pass
+  them down.
+- The current website is `self.env.website`, not `get_current_website()`.
+  Outside a website route, fall back explicitly at the call site, never to
+  the first website found.
 - User-facing strings are translatable. Only static literals go inside
   `_()` or `self.env._()`. Do not build a sentence from pieces that are
   translated separately.
@@ -35,3 +42,5 @@ Read for any `.py` file, XML data file or manifest you touch.
   `sudo()` needs a reason the reader can see.
 - Never trust data from the browser. Check on the server what the client
   form already checks.
+- For each new route, decide who may call it and check what a logged-out
+  user gets.

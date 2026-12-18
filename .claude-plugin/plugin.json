@@ -1,0 +1,15 @@
+{
+  "name": "odoo-swarm",
+  "description": "Builds an Odoo task from spec to review-ready code: one worker agent runs dev, review and test, each on the model it needs, with the team's review rules, a pre-check of the diff and a hook that blocks git writes.",
+  "author": {
+    "name": "AP1493"
+  },
+  "repository": "https://github.com/AP1493/odoo-swarm-agent-skill",
+  "license": "LGPL-3.0-only",
+  "keywords": [
+    "odoo",
+    "code-review",
+    "agents",
+    "guidelines"
+  ]
+}

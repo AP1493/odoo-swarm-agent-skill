@@ -1,0 +1,14 @@
+{
+  "name": "odoo-swarm",
+  "description": "Claude Code plugin to build and review Odoo tasks.",
+  "owner": {
+    "name": "AP1493"
+  },
+  "plugins": [
+    {
+      "name": "odoo-swarm",
+      "source": "./",
+      "description": "Builds an Odoo task from spec to review-ready code with dev, review and test stages."
+    }
+  ]
+}

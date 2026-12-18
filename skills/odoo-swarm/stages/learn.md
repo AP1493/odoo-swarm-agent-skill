@@ -2,7 +2,7 @@
 
 You update the team's rules in `rules/` from real review feedback. The goal
 is to learn how the reviewers think, not to memorize their comments. You
-edit only files in `rules/` and `learning/sources.md`.
+edit only files in `rules/`, `precheck.py` and `learning/sources.md`.
 
 ## Learn from merged PRs
 
@@ -28,8 +28,14 @@ edit only files in `rules/` and `learning/sources.md`.
 - **Evidence before a new rule.** Add a new bullet only when the point
   appears in two or more PRs, or a reviewer states it as a convention, or
   the Odoo docs agree. Otherwise leave it out.
-- **No duplicates.** If the Odoo skills in `<community>/skills/` already say
-  it, do not copy it.
+- **No duplicates.** If the Odoo skills in `<community>/skills/` already
+  say it, do not copy it. A new topic file also gets a line in the rules
+  index in `base.md`.
+- **Names must exist.** Grep every class, attribute, variable or helper you
+  name in a rule before you write it.
+- **Regex-findable rules go to `precheck.py` too,** with the message
+  `<file>.md > <rule>`. Try the new pattern on a bad and a good example
+  first; a false hit costs more than a miss.
 - **Keep the files small.** Each bullet has 1 or 2 short sentences, plus a
   tiny example only when the rule is unclear without it. Merge similar
   bullets. Remove rules that a newer one replaces or that belong to an old

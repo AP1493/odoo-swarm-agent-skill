@@ -2,9 +2,7 @@
 
 Read this file first, always. It describes how the team's reviewers think.
 Apply the reasoning to new cases; do not look for an exact rule. The topic
-files (`python.md`, `web.md`, `scss.md`, `tests.md`, `stable-upgrade.md`)
-add details for the files you touch. The Odoo skills in
-`<community>/skills/` are the base rules under all of this.
+files in the rules index (`base.md`) add details for the files you touch.
 
 ## How reviewers read a diff
 
@@ -20,7 +18,9 @@ add details for the files you touch. The Odoo skills in
   modules already solve it, ideally two references. A helper, an existing
   option, prop or component, a lifecycle API (preview, commit, revert) or
   a library option beats a hand-made workaround. Three lines that call
-  existing code beat twenty new ones.
+  existing code beat twenty new ones. Never hand-copy data that a library
+  already knows (MIME types, file signatures, extension lists). Such
+  tables are hard to maintain and go stale.
 - **Put logic where it belongs.** Code goes in the module that owns the
   feature (product logic in `website_sale`, not `website`) and in the
   right layer (editor behaviour in the plugin, not the template; how to
@@ -95,9 +95,10 @@ add details for the files you touch. The Odoo skills in
 - Comment only where the reason is not clear from the code: a business
   rule, a framework trap, a workaround, or an order that matters.
   Reviewers ask for exactly these, so write them before they ask. Never
-  restate what the code does. Use the full 80 columns, not many short
-  lines.
-- Write simple English in one or two short, complete sentences. Example:
+  restate what the code does.
+- Keep comments and docstrings small: the reason in one line, two at most,
+  always under 80 columns. No lists of cases or usage details.
+- Write simple English in short, complete sentences. Example:
   `# The editor removes this input before saving, so it is safe to add.`
   Not: `# editor strips, safe`.
 - Do not mention the task, the fix, the review or the history.
@@ -110,6 +111,9 @@ add details for the files you touch. The Odoo skills in
 
 - Describe the functional change: what was wrong, what the user can do now,
   and how the fix solves it, in plain English. No implementation details.
+- A fix gives steps to reproduce and names the merged commit that caused
+  the bug (`Since [1], ...`, with `[1]: <url>` before the task id). The
+  last line is the task id (`task-`, `opw-`, `runbot-`).
 - List every user-visible behaviour change, even a small one (for example,
   matching becomes case-insensitive). "Before" means the base commit, never
   an earlier version of the same PR.
