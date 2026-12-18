@@ -19,10 +19,18 @@ Read for any `.scss` or `.css` file you touch.
 - **Theme through the custom property the component already reads**
   (`var(--o-hb-row-bg-color, ...)`), not with a longer selector. Set it on
   the same element the component sets it on, not on an ancestor.
-- One shared class, not a mixin that two classes include. A mixin that
-  only works inside one selector context is a fake abstraction.
+- Reuse the existing mixins and placeholders (grep `@extend %`, such as
+  `%flex-column-container`). For a new shared style, one shared class
+  beats a new mixin that two classes include. A mixin that only works
+  inside one selector context is a fake abstraction.
+- **Precise selectors:** target an element by its own class or a parent
+  with a known class. No vague selector that also matches unrelated
+  elements. Prefer a pseudo-class (`:empty`) to a complex selector; avoid
+  `:has()` (toggle a class instead) and avoid `calc()` when JS can set a
+  CSS variable.
 - Keep selectors flat: `.o_a .o_b .o_c { ... }`, not three nested blocks.
   Commas inside nested selectors multiply the contexts a rule applies to.
+  In a snippet file, every rule sits inside `.s_snippet_name`.
 - Do not style by tag name; put a class on the element. Never use `col-*`
   without a `.row` parent; use a named class with `flex: 0 0 33%`.
 - Use `display: flex` only where the layout needs it.
@@ -31,8 +39,15 @@ Read for any `.scss` or `.css` file you touch.
 - Do not restyle library classes globally (`fa`, Bootstrap `.row`). Add
   your own class to the element, or fix the element that really causes
   the problem.
-- No hardcoded colors. Use a variable, or inherit the text color. Use only
-  variables from modules your module depends on.
+- **Variables, not literals:** no hardcoded colors (use a variable or
+  inherit the text color), `$grid-gutter-width` for gutters, and a
+  z-index variable plus an offset (`$zindex-modal + 1`), never a huge
+  number. Use only variables from modules your module depends on.
+- Use only properties that browsers have supported for at least two years
+  (check caniuse or the MDN "Baseline" banner). This is strict on website
+  pages, lighter in the editor UI.
+- Format: 4-space indent and a space before `{`. A new file that needs no
+  SCSS feature is a `.css` file.
 - **RTL:** for RTL languages, rtlcss mirrors the compiled CSS (`left`,
   `margin-left`, `text-align`). Write the LTR values only and add no RTL
   overrides. Use `/*rtl:ignore*/` only for a value that must not mirror.

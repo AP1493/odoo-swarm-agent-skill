@@ -1,5 +1,24 @@
 # Base rules for every stage
 
+## Rules index
+
+One file per topic in `rules/`. Read `principles.md` (dev and review), then
+only the topic files that match the change. The Odoo skills in
+`<community>/skills/` are the house rules under all of these.
+
+| File | Read it when | Sections |
+| --- | --- | --- |
+| `principles.md` | always (dev and review) | how reviewers read a diff, general code rules, code comments, commit messages |
+| `python.md` | `.py`, XML data, manifest | ORM, request and current website, XML data, security, routes |
+| `web.md` | `.js`, QWeb or Owl templates | JavaScript and Owl, naming, RTL and mobile in JS, HTML and XML format |
+| `scss.md` | `.scss`, `.css` | styling order, class names, theming, selectors, variables, browser support, RTL, mobile, format, declaration order |
+| `translations.md` | text a user sees, in JS, templates or Python | `_t`, template props and attributes, sentences in views, translate mode markers, long translations |
+| `accessibility.md` | frontend markup, widgets, dialogs, forms | semantics, labels, keyboard and focus, states, contrast and motion |
+| `builder.md` | editor JS in `html_builder`, `html_editor`, `website*` | plugins, resources, changing the page, history, options |
+| `snippets.md` | snippets, page layouts, design-themes | structure, markup the builder can edit, grid, assets and versions, page layouts, themes |
+| `tests.md` | writing or reviewing tests | what to test, hoot vs tour, hoot helpers, undo and redo, names, setup |
+| `stable-upgrade.md` | target is not master, or the data model or saved content changes | stable (XML, signatures, SCSS), content users already saved, upgrade scripts |
+
 ## Token budget (hard rules)
 
 Work smart, not hard. Every command and every line you read must earn its

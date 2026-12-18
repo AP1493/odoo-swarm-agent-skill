@@ -12,6 +12,14 @@ change touches fields, models, XML ids, views or stored data.
   translatable strings, add an SQL constraint, change a model's `_order`,
   add a hook method for customization, or make cosmetic changes. Never edit
   `.po` files.
+- **XML in stable:** never modify a view (stored in the database):
+  existing databases get it only after a module update. Static templates
+  may change, but never remove an element, class, id or attribute:
+  customizations may xpath into it.
+- When a fix stops using a function, keep it with a
+  `TODO remove me in master` comment; customizations may call it.
+- SCSS changes reach websites users already styled. Weigh the value
+  against the risk of changing their look.
 - Never remove a JS widget that a view uses. Make it a no-op, so databases
   that did not update the module keep working.
 - When a fix also needs a view or data change, the Python code must still

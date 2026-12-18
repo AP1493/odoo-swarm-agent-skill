@@ -20,8 +20,11 @@ Read for any `.js` file or any XML template (QWeb or Owl) you touch. For
   `return` or a call.
 - In deletable lists, key rows by a stable id, never by index.
 - Remove state and code that your change made unused, in the JS file too.
-- **Names tell the kind of value.** Suffix DOM elements with `El`. Start a
-  name with `is` or `has` only for a boolean. Say what the value is
+- **Names tell the kind of value.** Suffix a DOM element with `El` and a
+  collection of elements with `Els`. Start a name with `is`, `has`,
+  `should` or `was` only for a boolean, and keep it positive (`isVisible`,
+  not `isNotVisible`). An array name is plural and its loop variable is
+  the singular. Say what the value is
   (`ratio`, not `value`; `colorVariable`, not `colorValue`). Classes are
   PascalCase; builder actions end with `Action`; event-style resources end
   with `_handlers`. A component and its template share one name.
@@ -37,9 +40,8 @@ Read for any `.js` file or any XML template (QWeb or Owl) you touch. For
 - **Await async work inside an operation,** so ordering and undo stay
   correct. Do not rely on render timing for a guard: a button disabled by
   a render can still be clicked for one frame, so the handler checks too.
-- **Translation, RTL and mobile in JS.** Text a user sees goes through
-  `_t` with a static literal and placeholders, never pieces glued
-  together. SCSS is mirrored for RTL automatically, but JS is not: inline
+- **Translation, RTL and mobile in JS.** Text a user sees follows
+  `translations.md`. SCSS is mirrored for RTL automatically, but JS is not: inline
   styles, positions, arrow keys and swipe directions set in JS must check
   `localization.direction`. For small screens, use the `isSmall` of the ui
   service as the nearby code does, not your own width or user-agent test.
@@ -59,10 +61,12 @@ Read for any `.js` file or any XML template (QWeb or Owl) you touch. For
   the link the card instead of wrapping it.
 - A `title` attribute must add information, such as "View {job}", not
   repeat the visible text.
-- Icon-only controls get `aria-label` or `title`. Images need an `alt`. Do
-  not add redundant roles.
-- Text inside template elements is translated. In attributes, only a known
-  list is translated (`title`, `placeholder`, `alt`, `aria-label`,
-  `data-tooltip`, `label` and a few more; see `TRANSLATED_ATTRS` in
-  `odoo/tools/translate.py`). Do not put user text in any other attribute.
-- Keep the same attribute order in all the elements you write.
+- Keep the same attribute order in all the elements you write. Put
+  custom classes before Bootstrap ones (`o_my_class align-items-center`),
+  so a reader sees at once that JS or style is attached.
+- An XML file starts with `<?xml version="1.0" encoding="utf-8"?>`. QWeb
+  template names are snake_case, Owl template names PascalCase.
+- Break a long tag only when it is really long (about 200 characters):
+  the first attribute stays on the tag's line and the closing `>` stays
+  on the last attribute's line. In Owl, plain attributes come first, then
+  the props on a new line.

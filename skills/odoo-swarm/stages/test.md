@@ -13,9 +13,12 @@ diff hunks only where you need them.
 Pick at most 8 scenarios that matter most. Start with the criteria, then
 the riskiest edge cases: access as a portal or internal non-admin user,
 multi-company, empty values, the same action twice. When the change shows
-text or layout, add another language, an RTL language (Arabic) and a small
-screen; check what `curl` can show (a translated page, the `dir="rtl"`
-markup) and list the rest as manual checks. Mark the ones that need EE.
+text or layout, add a long-word language (German), an RTL language
+(Arabic), a small screen, and the light and dark palettes. For an editor
+or builder change, add undo and redo, every option on the block (not only
+the new one), and content saved before the change. Check what `curl` can
+show (a translated page, the `dir="rtl"` markup) and list the rest as
+manual checks. Mark the ones that need EE.
 
 ## Check the cheapest way first
 

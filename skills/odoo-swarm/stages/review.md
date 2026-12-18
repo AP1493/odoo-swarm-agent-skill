@@ -8,6 +8,23 @@ and each one has a ready answer. You do not edit any file.
 Read `decisions.md` in the run folder (criteria and design choices). Get the
 diff of both repos without the baseline files.
 
+## Order of work
+
+1. If the target is not master, read `rules/stable-upgrade.md` first. A
+   stable break outweighs everything else.
+2. **Bugs before conventions.** Understand what the change does and trace
+   it: errors thrown, cases and element variants it misses, async order and
+   races, undo and redo, listeners and state left behind. No rule lists
+   these, so do this pass first.
+3. **Pre-check** each repo:
+   `<skill>/precheck.py <repo> --skip <baseline files>`. A WARNING is a
+   likely break: read the rule and report it unless an exception applies.
+   An INFO is a pointer only. No hit does not mean clean.
+4. Check the diff against the sources below.
+
+Only the lines the change adds or modifies are in scope. Cite a rule only
+for what it says; do not stretch it to a nearby case.
+
 ## Sources (use each once per review)
 
 1. **Odoo skills.** Follow `<community>/skills/odoo-review/SKILL.md`: map
@@ -31,9 +48,8 @@ diff of both repos without the baseline files.
 
    Skip `[commit-message]` items.
 3. **The team's rules:** `rules/principles.md`, then only the topic files
-   that match the changed files (`python.md`, `web.md`, `scss.md`,
-   `tests.md`, and `stable-upgrade.md` for a stable target or a data model
-   change). Ask "why?" about every line, as the team's reviewers do.
+   the rules index (`rules/base.md`) maps to the changed files. Ask "why?"
+   about every line, as the team's reviewers do.
 
 ## Strict filter
 
@@ -53,7 +69,8 @@ tests that would pass without the fix.
 Max 15 lines:
 
 - `READY` or `CHANGES NEEDED`.
-- One line per finding: `R-n` `BLOCKER|FIX` `file:line` problem -> fix
+- One line per finding, most impact first (stable and broken behaviour
+  before conventions): `R-n` `BLOCKER|FIX` `file:line` problem -> fix
   (source: guideline section, Reviewdoo item, team rule, or the
   failure scenario).
 - `APPROACH` questions a reviewer may ask. Give each the ready answer from

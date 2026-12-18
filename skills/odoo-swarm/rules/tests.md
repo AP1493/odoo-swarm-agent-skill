@@ -17,6 +17,12 @@ them; the user runs them.
 - **Prefer Python unit tests and hoot tests.** Write a tour only when the
   behaviour needs a real browser flow across pages. Tours are slow.
   Builder and option behaviour is tested with hoot.
+- In hoot, use the `contains(...)` helpers instead of querying and
+  clicking by hand. They already wait for the animation frame, so do not
+  add `await animationFrame()` after them.
+- Undo and redo with the `undo(editor)` and `redo(editor)` helpers, not
+  key presses. After each, check the option's state (input value, active
+  button) as well as the DOM.
 - **Every step must be needed.** Remove a step if the test proves the same
   thing without it. Reuse the existing tour and test helpers.
 - The test starts from a state where the bug would show. A check that is

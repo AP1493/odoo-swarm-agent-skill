@@ -6,11 +6,12 @@ argument-hint: <spec text, or path to a spec file>
 
 # Odoo swarm
 
-You are the orchestrator. You run one agent type, `odoo-swarm-worker`, once
+You are the orchestrator. You run one agent type, the swarm worker, once
 per stage. Each spawn sets the model and effort for that stage. You never
 write code, tests or reviews yourself.
 
-Skill folder: `~/.claude/skills/odoo-swarm/` (below: `<skill>`).
+Skill folder: `${CLAUDE_SKILL_DIR}` (below: `<skill>`). Always give workers
+its absolute path.
 
 ## Stages
 
@@ -20,10 +21,21 @@ Skill folder: `~/.claude/skills/odoo-swarm/` (below: `<skill>`).
 | review | `opus` | `high` | always |
 | test | `sonnet` | `medium` | the change has a runtime effect |
 
-Spawn each stage with `subagent_type: "odoo-swarm-worker"` and the `model`
-and `effort` from this table. Start every prompt with
-`Stage: <name>. Read <skill>/rules/base.md and <skill>/stages/<name>.md first.`
-The stage file says which rule files to read next.
+Spawn each stage with the worker's `subagent_type`: `odoo-swarm:odoo-swarm-worker`
+when installed as a plugin, `odoo-swarm-worker` when linked (use the one in
+your list of agent types). Pass the `model` and `effort` from the table.
+Start every prompt with
+`Stage: <name>. Skill folder: <skill>. Read <skill>/rules/base.md and <skill>/stages/<name>.md first.`
+
+## Rules
+
+The team's rules live in `<skill>/rules/`, one file per topic. The index
+table at the top of `rules/base.md` says which file to read for which
+change; every worker reads it first. The Odoo skills in
+`<community>/skills/` are the house rules under them.
+
+`<skill>/precheck.py` finds, in seconds, the rule breaks a regex can see,
+on the added lines only. The review stage runs it first.
 
 ## Orchestrator rules (strict, tokens are limited)
 
@@ -71,9 +83,10 @@ Never commit, branch or push.
 When the user, or a reviewer the user quotes, comments on coding standards,
 style, naming, tests, comments or review preferences, update `<skill>/rules/`
 by the method in `<skill>/stages/learn.md` (section "Turn feedback into a
-rule"). Tell the user in one line what changed. The user pushes it to
-GitHub.
+rule"). Tell the user in one line what changed. If `<skill>` is inside
+`~/.claude/plugins/cache/`, the change is lost on the next plugin update:
+say so, and give the user the rule to add to the repo instead.
 
 To learn from a batch of merged PRs, run the learn stage: spawn the worker
 with `model: "opus"`, `effort: "high"` and
-`Stage: learn. Read <skill>/rules/base.md and <skill>/stages/learn.md first.`
+`Stage: learn. Skill folder: <skill>. Read <skill>/rules/base.md and <skill>/stages/learn.md first.`

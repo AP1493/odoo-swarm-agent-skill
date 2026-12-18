@@ -2,9 +2,7 @@
 
 Read this file first, always. It describes how the team's reviewers think.
 Apply the reasoning to new cases; do not look for an exact rule. The topic
-files (`python.md`, `web.md`, `scss.md`, `tests.md`, `stable-upgrade.md`)
-add details for the files you touch. The Odoo skills in
-`<community>/skills/` are the base rules under all of this.
+files in the rules index (`base.md`) add details for the files you touch.
 
 ## How reviewers read a diff
 
@@ -110,6 +108,9 @@ add details for the files you touch. The Odoo skills in
 
 - Describe the functional change: what was wrong, what the user can do now,
   and how the fix solves it, in plain English. No implementation details.
+- A fix gives steps to reproduce and names the merged commit that caused
+  the bug (`Since [1], ...`, with `[1]: <url>` before the task id). The
+  last line is the task id (`task-`, `opw-`, `runbot-`).
 - List every user-visible behaviour change, even a small one (for example,
   matching becomes case-insensitive). "Before" means the base commit, never
   an earlier version of the same PR.

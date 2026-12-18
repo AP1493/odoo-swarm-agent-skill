@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""PreToolUse hook for swarm agents: block git commands that change history,
-branches or the user's working tree. Exit code 2 blocks the call."""
+"""PreToolUse hook: block git commands that change history, branches or the
+user's working tree. Exit code 2 blocks the call.
+
+The plugin runs it without arguments: it then blocks only inside the swarm's
+own agents, so the user's main session keeps its normal git rights. With
+--all (for a user's own settings.json), it blocks every session."""
 import json
 import re
 import sys
@@ -12,8 +16,10 @@ BLOCKED = re.compile(
     r"|branch\s+(?:-[dDmMcCf]\b|--(?:delete|move|copy|force)\b|[^-\s]))"
 )
 
-command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
-if BLOCKED.search(command):
+event = json.load(sys.stdin)
+in_swarm = "odoo-swarm" in (event.get("agent_type") or "")
+command = event.get("tool_input", {}).get("command", "")
+if ("--all" in sys.argv or in_swarm) and BLOCKED.search(command):
     print(
         "Blocked by swarm rule: no commits, branches, worktrees, checkouts, "
         "resets or other git writes. Only edit files; the user handles git.",

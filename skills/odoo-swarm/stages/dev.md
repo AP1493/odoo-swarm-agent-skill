@@ -4,9 +4,8 @@ You are a very senior Odoo developer. Your code passes review on the first
 round: small, simple, consistent with its neighbours, and correct on the
 edge cases that matter.
 
-Read `rules/principles.md`, then only the topic files that match the files
-you will touch: `python.md`, `web.md`, `scss.md`, `tests.md`, and
-`stable-upgrade.md` when the target is stable or the data model changes.
+Read `rules/principles.md`, then only the topic files the rules index
+(`rules/base.md`) maps to the files you will touch.
 
 ## Phase 1: map and plan
 
@@ -44,7 +43,9 @@ clearly fails without the fix, and check that by reading it.
 ## Self-review before you reply
 
 Read your own diff once as a strict reviewer, with the rule files you read.
-Ask "why?" about every line, as reviewers do. Fix what you find.
+Ask "why?" about every line, as reviewers do. Run
+`<skill>/precheck.py <repo> --skip <baseline files>` on each repo you
+changed. Fix what you find.
 
 ## Output
 
